@@ -1,9 +1,24 @@
 ## Overview
+
 * Database: **MongoDB v5.0.2**
 * ODM: **Mongoose v5.10.1**
 
 * The user roles are specified in the _roles.js_ in the models folder.
 
+In the production environment, the database is deployed on MongoDB Atlas.
+
+## Connection
+The connection strings of the database are located in the *.env* file and are set according to the environment the application is running in. 
+
+```javascript
+if(process.env.NODE_ENV == 'development'){
+    mongoDB =  process.env.MONGODB_DEV;
+}else if(process.env.NODE_ENV == 'testing'){
+    mongoDB =  process.env.MONGODB_TEST;
+}else if(process.env.NODE_ENV == 'production'){
+    mongoDB =  process.env.MONGODB_PROD;
+}
+```
 
 
 ## Schema Design
